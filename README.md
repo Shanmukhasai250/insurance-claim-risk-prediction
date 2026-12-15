@@ -4,15 +4,6 @@ An end-to-end supervised machine learning pipeline built on **58,592 motor insur
 
 ---
 
-## Resume & Portfolio Impact Summary
-
-* **Imbalanced Classification & Risk Modeling:** Engineered a supervised binary classification pipeline across **58,592 auto insurance policies** (`41` attributes, zero missing values) to identify high-risk claim policies (`6.4%` positive class / `14.6:1` imbalance ratio) using class-weighted loss optimization (`class_weight='balanced'`).
-* **Feature Engineering & Leak-Free Preprocessing:** Removed non-predictive policy identifiers (`policy_id`), executed a stratified `80/20` split (`46,873` training / `11,719` test records), and built a `OneHotEncoder` + `StandardScaler` preprocessing pipeline transforming **12 numerical and 27 categorical variables into 124 model-ready features**.
-* **Multi-Model Benchmarking & Hyperparameter Tuning:** Evaluated **Logistic Regression**, **Decision Tree**, and **Random Forest** classifiers across Accuracy, Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrices—demonstrating why a `GridSearchCV`-tuned **Decision Tree (`max_depth=8`, `min_samples_split=5`)** achieves **69.47% Claim Recall** (`521` of `750` test claims captured) vs. `2.13%` Recall for uncalibrated Random Forest (`92.81%` accuracy paradox).
-* **Actuarial Feature Importance & Production Serialization:** Quantified primary claim risk drivers—revealing that **`subscription_length` (33.44%)** and **`vehicle_age` (30.46%)** drive **63.90%** of predictive split importance—and exported reusable `.pkl` model and encoder artifacts (`joblib`) for single-policy claim probability scoring.
-
----
-
 ## Business Problem & Imbalanced Data Challenge
 
 In property and casualty (P&C) insurance underwriting, claim events represent a small minority of active policies (**3,748 claims out of 58,592 policies**, or **6.40%**). Standard classifiers optimized purely for overall accuracy default to predicting the majority non-claim class (`0`), yielding deceptively high accuracy (`>92%`) while missing nearly all actual claims.
